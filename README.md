@@ -1,3 +1,5 @@
+<img src="public/favicon.svg" alt="High Tea logo" width="96">
+
 # High Tea
 
 A two-player online table for High Tea, a card game of seven rounds where everyone's a winner. Create a room, share the code, and the app deals, referees and keeps the tally.
@@ -49,7 +51,7 @@ Both are connected to this repository through Cloudflare Workers Builds, set up 
 1. In `wrangler.jsonc`, change or remove `routes`. Without it you get a `workers.dev` URL. Leave `TEST_MODE` empty.
 2. Run `npx wrangler login`, then `npm run deploy`.
 
-For the rules site, do the same in `site/wrangler.jsonc` and run `npm run deploy:site`. The header link and the `www` redirect point at highteagame.com, so change those too.
+For the rules site, do the same in `site/wrangler.jsonc` and run `npm run deploy:site`. The header link and the `www` redirect point at highteagame.com, so change those too, along with the `og:image` URLs in `index.html` and `site/public/*.html`.
 
 ## Layout
 

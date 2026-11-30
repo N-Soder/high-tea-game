@@ -8,6 +8,12 @@ Dark green felt is the room; ivory card faces are the surfaces you read and touc
 
 ---
 
+## Logo
+
+The tea leaf: a spade with leaf veins, gold on felt (`public/favicon.svg`). Use one flat colour on one background, with the veins cut out in the background colour. No gradients, outlines or shadows.
+
+---
+
 ## 1. Palette (Classic theme)
 
 Use these as CSS custom properties. Values are exact.
