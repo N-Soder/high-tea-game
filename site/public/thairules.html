@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thai Tea - Game Rules</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,900&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-thai">
+    <header>
+        <div class="header-inner">
+            <a class="brand" href="index.html">High Tea <span class="suits"><span>●</span> <span>●</span> <span>●</span> <span>●</span></span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Classic</a></li>
+                    <li><a class="active" href="thairules.html">Thai Tea</a></li>
+                    <li><a href="history.html">History</a></li>
+                    <li><a class="nav-play" href="https://play.highteagame.com/" target="_blank" rel="noopener">Play Online</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="suit-row"><span>●</span> <span>●</span> <span>●</span> <span>●</span></div>
+        <h1>Thai Tea</h1>
+        <p>Born in Thailand. Played with Uno cards.</p>
+    </div>
+
+    <main>
+        <div class="container">
+            <section class="card-face">
+
+                <h2>The Rules</h2>
+                <p class="rule-note">Thai Tea is a variation of High Tea that uses Uno cards instead of traditional playing cards — a great option when standard cards aren&rsquo;t available, or when you want a slightly more complex game.</p>
+
+                <h3>Things You Need</h3>
+                <ul>
+                    <li><strong>Two Players</strong></li>
+                    <li><strong>Two Shot Glasses</strong> (of the same size)</li>
+                    <li><strong>A Deck of Uno Cards</strong></li>
+                    <li><strong>Shooting Liquor</strong> (must be at least 38% alcohol content to ensure enough fear)</li>
+                    <li><strong>A Normal Drink</strong> for each player (beer, cocktail, etc)</li>
+                </ul>
+
+                <h3>Set Up</h3>
+                <ol>
+                    <li>Shuffle the deck thoroughly.</li>
+                    <li>Each player gets <strong>7 cards</strong> to start.</li>
+                    <li>Place the rest of the deck <strong>face-down</strong> in the center as the draw pile.</li>
+                </ol>
+
+                <h3>How to Play</h3>
+                <ol>
+                    <li>Draw the <strong>House Card</strong> from the top of the deck and reveal it face-up. (If a power card is drawn, draw again.)
+                        <ul>
+                            <li>Only a card's number matters when comparing (1 low &rarr; 9 high). Colours are ignored — the power cards do the talking instead.</li>
+                        </ul>
+                    </li>
+                    <li>Each player secretly selects one card from their hand and places it <strong>face-down</strong>.</li>
+                    <li>Reveal both cards <strong>simultaneously</strong> to compare them:
+                        <ul>
+                            <li>The player who plays the <strong>lowest card (1&ndash;9)</strong> loses the round.</li>
+                        </ul>
+                    </li>
+                    <li>The losing player must drink, based on the comparison with the House Card:
+                        <ul>
+                            <li>If the loser's card is <strong>equal to or higher than the House Card</strong>, they take a sip of their normal beverage.</li>
+                            <li>If the loser's card is <strong>lower than the House Card</strong>, they must take a shot.</li>
+                        </ul>
+                    </li>
+                    <li>After one or both players have taken their drinks, place all the played cards onto the House Card pile. Then, draw a new House Card to start the next round.</li>
+                </ol>
+
+                <h3>Power Cards</h3>
+                <img src="power-cards.svg" alt="The five power cards: Wild, Skip, Reverse, Draw 2 and Draw 4" class="responsive-image">
+                <ul>
+                    <li><strong>Wild:</strong> Your card automatically matches the House Card.</li>
+                    <li><strong>Skip:</strong> Draw a new card from the deck as your play card for this round.</li>
+                    <li><strong>Reverse:</strong> Your opponent holds up their cards randomly. You pick one <strong>without seeing it</strong> to play for this round. They redraw a replacement card afterward.</li>
+                    <li><strong>Draw 2:</strong> Add +2 to the House Card&rsquo;s value. If your opponent doesn&rsquo;t lose, <strong>you</strong> take a shot.</li>
+                    <li><strong>Draw 4:</strong> Same as Draw 2 but adds <strong>+4</strong> to the House Card&rsquo;s value. (Same penalty applies.)</li>
+                </ul>
+
+                <h3>Additional Rules</h3>
+                <ul>
+                    <li>If <strong>both players play the same card</strong>, they <strong>both drink a shot</strong> as a penalty.</li>
+                    <li>Before play begins, a player may request a reshuffle of both hands and the deck, but this comes at the cost of taking a forfeit shot.</li>
+                    <li>Each round is limited to a maximum of one shot per player.</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <span class="suit-row"><span>●</span> <span>●</span> <span>●</span> <span>●</span></span>
+        <p>&copy; 2026 High Tea Game Co. | Enjoy Responsibly. | <a href="https://github.com/N-Soder/high-tea-game" rel="noopener">Source</a> (AGPL-3.0)</p>
+        <p>Uno is a trademark of Mattel, Inc. High Tea is not affiliated with or endorsed by Mattel.</p>
+    </footer>
+</body>
+</html>

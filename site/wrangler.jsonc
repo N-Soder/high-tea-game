@@ -1,0 +1,12 @@
+// Marketing/rules site — assets-only worker (static serving is free and unlimited).
+// To host your own copy, change or remove `routes`.
+{
+  "name": "highteagame-site",
+  "compatibility_date": "2026-07-01",
+  "routes": [{ "pattern": "highteagame.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

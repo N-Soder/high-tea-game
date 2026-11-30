@@ -1,0 +1,360 @@
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces-italic-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Outfit';
+  src: url('/fonts/outfit-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* The room */
+  --felt-dark: #071f1a;
+  --felt: #0c322a;
+  --green-ink: #14382f;
+
+  /* The light */
+  --accent: #f1c40f;
+  --accent-soft: #e8c766;
+  --accent-pale: #f6e7b2;
+  --accent-deep: #c99f0a;
+  --accent-hot: #f7d54a;
+  --accent-dark: #d4a90c;
+
+  /* The card */
+  --ivory: #faf6ec;
+  --ivory-shade: #efe8d8;
+  --card-ink: #1e3a32;
+  --card-heading: #14382f;
+
+  /* The pip (marker) */
+  --marker: #b03a2e;
+  --on-accent: #123128;
+
+  /* Legacy token mapping (pre-restyle names retired in favour of the above) */
+  --dim: color-mix(in srgb, var(--accent-pale) 55%, transparent);
+
+  --card-w: 3.4rem;
+}
+
+/* Thai Tea theme — variables only for now, no UI switch yet (v2) */
+body.theme-thai {
+  --felt-dark: #220d09;
+  --felt: #3a1710;
+  --green-ink: #45231a;
+  --accent: #e8973c;
+  --accent-soft: #e0a466;
+  --accent-pale: #f8dfb8;
+  --accent-deep: #b56a14;
+  --accent-hot: #f4b04e;
+  --accent-dark: #cd7c1c;
+  --ivory: #fdf4e3;
+  --ivory-shade: #f5e8d0;
+  --card-ink: #45231a;
+  --card-heading: #3a1c12;
+  --marker: #c0392b;
+  --on-accent: #331508;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Outfit', 'Inter', Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--accent-pale);
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.012) 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse 120% 80% at 50% -10%, var(--felt) 0%, var(--felt-dark) 78%);
+  background-color: var(--felt-dark);
+}
+
+.screen { max-width: 30rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; display: flex; flex-direction: column; gap: 0.9rem; min-height: 100dvh; }
+
+/* ---------- Site header (Home / Lobby / Summary only) ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: color-mix(in srgb, var(--felt-dark) 82%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.site-header-inner {
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 14px 20px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--accent);
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.brand .suits { font-style: normal; font-size: 0.85rem; letter-spacing: 0.15em; color: var(--accent-soft); opacity: 0.9; }
+.nav-pill {
+  color: var(--accent-pale);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.nav-pill:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+/* ---------- Typography ---------- */
+h1, h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 900; margin: 0.2rem 0; }
+
+.gold-text {
+  background: linear-gradient(175deg, var(--accent-pale) 10%, var(--accent) 55%, var(--accent-deep) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ornament-row { text-align: center; font-size: 1.45rem; letter-spacing: 0.9em; padding-left: 0.9em; color: var(--accent-soft); opacity: 0.85; }
+footer .ornament-row { font-size: 0.9rem; }
+
+.label-caps { font-family: 'Outfit', Inter, Arial, sans-serif; font-weight: 700; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.22em; color: var(--accent); }
+.card-face .label-caps { color: var(--marker); }
+
+.tagline { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 300; font-size: 1.05rem; color: var(--accent-pale); margin: 0; }
+.small { color: var(--dim); font-size: 0.85rem; margin: 0; }
+a { color: var(--accent-soft); }
+.center { text-align: center; }
+.mono { font-family: ui-monospace, monospace; }
+.error { color: var(--marker); font-weight: 600; }
+
+label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.9rem; color: var(--dim); }
+
+/* ---------- Forms ---------- */
+input {
+  font-family: 'Outfit', Inter, Arial, sans-serif;
+  background: linear-gradient(180deg, var(--ivory) 0%, var(--ivory-shade) 100%);
+  border: 1px solid color-mix(in srgb, var(--card-heading) 20%, transparent);
+  border-radius: 0.5rem;
+  color: var(--card-ink);
+  font-size: 1rem;
+  padding: 0.7rem 0.85rem;
+}
+input::placeholder { color: color-mix(in srgb, var(--card-ink) 45%, transparent); }
+input:focus {
+  outline: none;
+  border-color: var(--accent-deep);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-deep) 20%, transparent);
+}
+
+/* ---------- Buttons ---------- */
+button {
+  font-family: 'Outfit', Inter, Arial, sans-serif;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border-radius: 999px;
+  color: var(--accent-pale);
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.8rem 1.2rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+button:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+button:disabled { opacity: 0.45; cursor: default; }
+
+button.primary {
+  background: linear-gradient(160deg, var(--accent-hot), var(--accent) 55%, var(--accent-dark));
+  border-color: transparent;
+  color: var(--on-accent);
+  font-weight: 700;
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+button.primary:hover:not(:disabled) {
+  border-color: transparent;
+  background: linear-gradient(160deg, var(--accent-hot), var(--accent) 55%, var(--accent-dark));
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+button.chip { align-self: flex-start; padding: 0.75rem 1.1rem; font-size: 0.9rem; }
+
+.join-row { display: flex; gap: 0.5rem; }
+.join-row input { width: 6.5rem; text-transform: uppercase; text-align: center; letter-spacing: 0.2em; }
+.join-row button { flex: 1; }
+.button-row { display: flex; gap: 0.5rem; }
+.button-row button { flex: 1; }
+
+footer { margin-top: auto; text-align: center; padding-top: 0.5rem; color: color-mix(in srgb, var(--accent-pale) 55%, transparent); font-size: 0.8rem; letter-spacing: 0.04em; }
+
+/* ---------- The playing card (primary surface) ---------- */
+.card-face {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  background: linear-gradient(180deg, var(--ivory) 0%, var(--ivory-shade) 100%);
+  color: var(--card-ink);
+  border-radius: 22px;
+  padding: 2rem 1.75rem;
+  border: 1px solid color-mix(in srgb, var(--card-heading) 15%, transparent);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    0 4px 14px rgba(0, 0, 0, 0.4);
+}
+.card-face::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1.5px solid color-mix(in srgb, var(--accent-deep) 45%, transparent);
+  border-radius: 14px;
+  pointer-events: none;
+}
+.card-face h1, .card-face h2, .card-face h3 { color: var(--card-heading); }
+.card-face label { color: var(--card-ink); }
+.card-face .small { color: color-mix(in srgb, var(--card-ink) 70%, transparent); }
+.card-face .big-text, .card-face .outcome { color: var(--card-ink); }
+/* Secondary (non-primary) buttons never show gold text on ivory — §1: "never gold text on ivory" */
+.card-face button:not(.primary) { color: var(--card-heading); border-color: color-mix(in srgb, var(--card-heading) 25%, transparent); }
+.card-face button:not(.primary):hover:not(:disabled) { border-color: var(--accent-deep); background: color-mix(in srgb, var(--accent-deep) 10%, transparent); }
+
+@media (max-width: 640px) {
+  .card-face { padding: 1.75rem 1.25rem; border-radius: 18px; }
+  .card-face::before { inset: 10px; border-radius: 11px; }
+  .site-header-inner { padding: 12px 12px 18px; }
+}
+
+/* ---------- Lobby ---------- */
+.room-code { font-family: 'Fraunces', Georgia, serif; font-size: 3.2rem; font-weight: 900; letter-spacing: 0.16em; margin: 0; }
+.players { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+
+/* ---------- Table ---------- */
+.tallybar { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.8rem; color: var(--accent-pale); padding: 0.5rem 0; border-bottom: 1px solid color-mix(in srgb, var(--accent) 15%, transparent); }
+.table-head { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; }
+.countdown { color: var(--accent); font-variant-numeric: tabular-nums; }
+
+.card {
+  position: relative;
+  width: var(--card-w);
+  aspect-ratio: 5 / 7;
+  background: linear-gradient(180deg, var(--ivory) 0%, var(--ivory-shade) 100%);
+  color: var(--card-ink);
+  border-radius: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 8px 18px rgba(0, 0, 0, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.card::after { content: ""; position: absolute; inset: 2.5px; border: 1px solid rgba(201, 159, 10, 0.45); border-radius: 0.32rem; pointer-events: none; }
+.card .suit { font-size: 0.9em; }
+.card.red { color: var(--marker); }
+.card.big { --card-w: 4.6rem; font-size: 1.4rem; }
+.card.back { background: linear-gradient(160deg, var(--felt) 0%, var(--felt-dark) 100%); }
+.card.back::before { content: '♠'; font-size: 1.4em; color: var(--accent-soft); }
+.card.joker { font-size: 1.8rem; color: var(--marker); }
+
+.card-button { background: none; border: none; padding: 0; border-radius: 0; }
+.card-button:hover:not(:disabled) { background: none; border: none; }
+.card-button:disabled .card { opacity: 0.6; }
+
+.hand { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin-top: auto; }
+.opponent-row, .you-row { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
+
+.table-strip { display: flex; align-items: center; gap: 1rem; padding: 0.4rem 0; }
+.deck { position: relative; flex: none; width: calc(3.4rem + 6px); height: calc(3.4rem * 7 / 5 + 6px); }
+.deck .card { position: absolute; top: 0; left: 0; }
+.deck .card:nth-child(2) { top: 3px; left: 3px; }
+.deck .card:nth-child(3) { top: 6px; left: 6px; }
+.house-slot { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; flex: none; }
+.house-slot > .card {
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 8px 18px rgba(0, 0, 0, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.strip-note { flex: 1; min-width: 0; }
+.strip-note p { margin: 0; }
+
+.big-text { font-size: 1.1rem; font-weight: 600; text-align: center; margin: 0; color: var(--accent-pale); }
+.outcome { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 500; font-size: 1.2rem; text-align: center; margin: 0; color: var(--accent-pale); }
+.ceremonial-text { font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-size: clamp(1.6rem, 5vw, 2rem); text-align: center; margin: 0; }
+.hint { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 0.85rem; color: var(--dim); margin: 0; }
+
+.drink-prompt {
+  padding: 0.9rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  align-items: center;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.banner {
+  background: color-mix(in srgb, var(--felt-dark) 90%, var(--accent) 10%);
+  color: var(--accent-pale);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  text-align: center;
+  padding: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--felt-dark) 90%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 2rem;
+  z-index: 10;
+  text-align: center;
+}
+.summary .big-text { line-height: 1.7; }
