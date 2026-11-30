@@ -42,16 +42,16 @@ Two Workers are deployed from this repo:
 | `high-tea` | game and API | `wrangler.jsonc` | play.highteagame.com |
 | `highteagame-site` | rules site (static) | `site/wrangler.jsonc` | highteagame.com |
 
-Both are connected to this repository through Cloudflare Workers Builds, set up in the Cloudflare dashboard (Worker → Settings → Builds). **A push to `main` can deploy to production.** GitHub Actions only runs checks; it does not deploy and Workers Builds does not wait for it.
+Both are connected to this repository through Cloudflare Workers Builds, set up in the Cloudflare dashboard (Worker → Settings → Builds). **A push to `main` deploys to production.** GitHub Actions only runs checks; it does not deploy and Workers Builds does not wait for it.
 
-`site/www-redirect/` is a third, tiny Worker that redirects `www` to the apex. It is deployed by hand: `npx wrangler deploy -c site/www-redirect/wrangler.jsonc`.
+The game builds on any change outside `site/`, `docs/`, `.github/` and Markdown files, and runs the unit and integration tests first. The site builds on changes under `site/`. Other branches do not build. `www.highteagame.com` is redirected to the apex by a Cloudflare Redirect Rule.
 
 ### Deploy your own
 
 1. In `wrangler.jsonc`, change or remove `routes`. Without it you get a `workers.dev` URL. Leave `TEST_MODE` empty.
 2. Run `npx wrangler login`, then `npm run deploy`.
 
-For the rules site, do the same in `site/wrangler.jsonc` and run `npm run deploy:site`. The header link and the `www` redirect point at highteagame.com, so change those too, along with the `og:image` URLs in `index.html` and `site/public/*.html`.
+For the rules site, do the same in `site/wrangler.jsonc` and run `npm run deploy:site`. The header link points at highteagame.com, so change that too, along with the `og:image` URLs in `index.html` and `site/public/*.html`.
 
 ## Layout
 

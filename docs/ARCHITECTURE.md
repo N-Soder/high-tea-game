@@ -14,7 +14,7 @@ Player B ──WS──▶ (static assets + API)    │  engine state ⇄ storag
 
 Clients render snapshots and send intents. The room's Durable Object validates each intent, runs the pure engine, persists, re-arms its alarm and broadcasts a filtered snapshot to each player. There is no database and no second service.
 
-The rules site in `site/` is a separate assets-only Worker. `site/www-redirect/` is a tiny Worker that redirects `www` to the apex domain.
+The rules site in `site/` is a separate assets-only Worker. A Cloudflare Redirect Rule sends `www` to the apex domain.
 
 ## 2. Modules
 

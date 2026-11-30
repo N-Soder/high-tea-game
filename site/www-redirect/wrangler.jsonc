@@ -1,9 +1,0 @@
-// Tiny dedicated worker: 301s www to the apex. Kept separate from the site worker
-// so the site stays assets-only (free, unlimited static serving).
-// Deploy: npx wrangler deploy -c site/www-redirect/wrangler.jsonc
-{
-  "name": "highteagame-www-redirect",
-  "main": "./redirect.js",
-  "compatibility_date": "2026-07-01",
-  "routes": [{ "pattern": "www.highteagame.com", "custom_domain": true }]
-}
