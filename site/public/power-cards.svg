@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" font-family="Georgia, serif" text-anchor="middle">
+<g transform="translate(20 10)"><rect width="176" height="260" rx="18" fill="#faf6ec" stroke="#c99f0a" stroke-width="2"/><rect x="12" y="12" width="152" height="236" rx="10" fill="none" stroke="#2b2b2b" stroke-width="3"/>
+<circle cx="64" cy="84" r="18" fill="#c0392b"/><circle cx="112" cy="84" r="18" fill="#e0a412"/><circle cx="64" cy="132" r="18" fill="#2980b9"/><circle cx="112" cy="132" r="18" fill="#27ae60"/><text x="88" y="216" font-size="28" font-style="italic" font-weight="700" fill="#45231a">Wild</text></g>
+<g transform="translate(216 10)"><rect width="176" height="260" rx="18" fill="#faf6ec" stroke="#c99f0a" stroke-width="2"/><rect x="12" y="12" width="152" height="236" rx="10" fill="none" stroke="#27ae60" stroke-width="3"/>
+<path d="M56 76v64M72 76l40 32-40 32z" fill="#27ae60" stroke="#27ae60" stroke-width="8" stroke-linejoin="round"/><text x="88" y="216" font-size="28" font-style="italic" font-weight="700" fill="#45231a">Skip</text></g>
+<g transform="translate(412 10)"><rect width="176" height="260" rx="18" fill="#faf6ec" stroke="#c99f0a" stroke-width="2"/><rect x="12" y="12" width="152" height="236" rx="10" fill="none" stroke="#c0392b" stroke-width="3"/>
+<path d="M50 92h68l-16-16M126 126H58l16 16" fill="none" stroke="#c0392b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><text x="88" y="216" font-size="28" font-style="italic" font-weight="700" fill="#45231a">Reverse</text></g>
+<g transform="translate(608 10)"><rect width="176" height="260" rx="18" fill="#faf6ec" stroke="#c99f0a" stroke-width="2"/><rect x="12" y="12" width="152" height="236" rx="10" fill="none" stroke="#e0a412" stroke-width="3"/>
+<text x="88" y="132" font-size="72" font-weight="700" fill="#e0a412">+2</text><text x="88" y="216" font-size="28" font-style="italic" font-weight="700" fill="#45231a">Draw 2</text></g>
+<g transform="translate(804 10)"><rect width="176" height="260" rx="18" fill="#faf6ec" stroke="#c99f0a" stroke-width="2"/><rect x="12" y="12" width="152" height="236" rx="10" fill="none" stroke="#2980b9" stroke-width="3"/>
+<text x="88" y="132" font-size="72" font-weight="700" fill="#2980b9">+4</text><text x="88" y="216" font-size="28" font-style="italic" font-weight="700" fill="#45231a">Draw 4</text></g>
+</svg>

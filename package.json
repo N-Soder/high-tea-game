@@ -1,0 +1,45 @@
+{
+  "name": "high-tea",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Two-player online table for High Tea, a seven-round card game. Cloudflare Workers, Durable Objects and React.",
+  "license": "AGPL-3.0-only",
+  "author": "Nick Söderholm",
+  "homepage": "https://highteagame.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/N-Soder/high-tea-game.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "deploy": "vite build && wrangler deploy",
+    "deploy:site": "wrangler deploy -c site/wrangler.jsonc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:integration": "vitest run -c vitest.workers.config.ts",
+    "typecheck": "npm run cf-types && tsc -b",
+    "cf-types": "wrangler types --strict-vars false"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.70.2",
+    "@cloudflare/vitest-plugin": "^1.10.1",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "^5.8.3",
+    "vite": "^8.4.0",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.169.1"
+  }
+}
